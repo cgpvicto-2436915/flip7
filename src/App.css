@@ -1,0 +1,1264 @@
+
+/* ========================================
+   STYLES GÉNÉRAUX
+======================================== */
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ========================================
+   PAGE D'ACCUEIL
+======================================== */
+
+.accueil {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* En-tête */
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #20202a;
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo-icone {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #2563eb;
+  color: white;
+  border-radius: 12px;
+}
+
+.logo-violet {
+  color: #2563eb;
+}
+
+.version {
+  color: #888895;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Présentation */
+
+.presentation {
+  text-align: center;
+  margin: 100px auto 55px;
+  max-width: 600px;
+}
+
+.surtitre {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.presentation h1 {
+  color: #20202a;
+  font-size: clamp(42px, 8vw, 64px);
+  line-height: 1.1;
+  margin: 22px 0;
+}
+
+.presentation h1 span {
+  color: #2563eb;
+}
+
+.presentation p {
+  color: #777784;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+/* Actions */
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.carte-action {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 20px;
+  border-radius: 18px;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.carte-action:hover {
+  transform: translateY(-4px);
+}
+
+.principale {
+  background: #2563eb;
+  color: white;
+  border: none;
+  box-shadow: 0 8px 20px #2563eb30;
+}
+
+.secondaire {
+  background: white;
+  color: #20202a;
+  border: 1px solid #e9e8ef;
+}
+
+.icone-action {
+  font-size: 30px;
+}
+
+.texte-action {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.texte-action strong {
+  font-size: 15px;
+}
+
+.texte-action small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.fleche {
+  font-size: 22px;
+}
+
+/* Pied de page */
+
+footer {
+  margin-top: auto;
+  padding: 35px 0;
+  text-align: center;
+  color: #9999a5;
+  font-size: 12px;
+}
+
+/* ========================================
+   PAGE DE CRÉATION
+======================================== */
+
+.creation {
+  width: min(100% - 40px, 650px);
+  margin: 70px auto;
+}
+
+.creation h1 {
+  color: #20202a;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.creation > p {
+  color: #777784;
+  margin-bottom: 40px;
+}
+
+/* Formulaire */
+
+.formulaire-joueur {
+  margin-bottom: 40px;
+}
+
+.formulaire-joueur label {
+  display: block;
+  color: #20202a;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.ajout-joueur {
+  display: flex;
+  gap: 10px;
+}
+
+.ajout-joueur input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e9e8ef;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+}
+
+.ajout-joueur input:focus {
+  border-color: #2563eb;
+}
+
+.ajout-joueur button {
+  padding: 0 24px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Erreurs */
+
+.message-erreur {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Liste des joueurs */
+
+.liste-joueurs h2 {
+  font-size: 20px;
+  margin-bottom: 18px;
+  color: #20202a;
+}
+
+.liste-vide {
+  background: white;
+  border: 1px dashed #dcdbe5;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  color: #9999a5;
+}
+
+.liste-joueurs ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.liste-joueurs li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 16px 20px;
+  border: 1px solid #e9e8ef;
+  border-radius: 12px;
+  color: #20202a;
+}
+
+.liste-joueurs li button {
+  background: #fff0f0;
+  color: #dc3545;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* Bouton démarrer */
+
+.bouton-demarrer {
+  width: 100%;
+  margin-top: 30px;
+  padding: 17px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-demarrer:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.bouton-demarrer:disabled {
+  background: #bfdbfe;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   PAGE DE PARTIE
+======================================== */
+
+.partie {
+  width: min(100% - 40px, 1000px);
+  margin: 60px auto;
+}
+
+.partie header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.partie header h1 {
+  font-size: 28px;
+  color: #20202a;
+}
+
+.partie header span {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.partie h2 {
+  margin-bottom: 20px;
+  color: #20202a;
+}
+
+/* Navigation des manches */
+
+.navigation-manches {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.navigation-manches button {
+  padding: 12px 20px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: white;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navigation-manches button:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.navigation-manches button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   SÉLECTION DES JOUEURS
+======================================== */
+
+.selection-joueurs {
+  margin: 30px 0;
+}
+
+.selection-joueurs h2 {
+  margin-bottom: 18px;
+}
+
+.grille-joueurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.bouton-joueur {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  background: white;
+  border: 2px solid #e9e8ef;
+  border-radius: 12px;
+  color: #454553;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bouton-joueur:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #00000012;
+}
+
+.bouton-joueur.selectionne {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #2563eb;
+  box-shadow: 0 3px 10px #2563eb20;
+}
+
+/* Joueur ayant confirmé ses cartes */
+
+.bouton-joueur.cartes-saisies {
+  border: 2px solid #16834d;
+  background: #eaf7ef;
+}
+
+.crochet-vert {
+  color: #16834d;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* ========================================
+   BOUTON ZÉRO CARTE
+======================================== */
+
+.bouton-zero-carte {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-zero-carte:hover {
+  background: #dbeafe;
+  transform: translateY(-2px);
+}
+
+.bouton-zero-carte.zero-confirme {
+  background: #eaf7ef;
+  color: #16834d;
+  border: 2px solid #16834d;
+  box-shadow: 0 2px 8px #16834d20;
+}
+
+/* ========================================
+   SÉLECTION DES CARTES
+======================================== */
+
+.selection-cartes {
+  margin-top: 35px;
+}
+
+.selection-cartes h2 {
+  margin-bottom: 25px;
+  color: #20202a;
+}
+
+.selection-cartes h3 {
+  margin: 25px 0 12px;
+  color: #454553;
+  font-size: 15px;
+}
+
+.grille-cartes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.carte {
+  width: 58px;
+  height: 76px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.carte:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px #00000018;
+}
+
+.carte-nombre {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.carte-bonus {
+  background: #e5f5ed;
+  color: #16834d;
+  border-color: #c3e8d3;
+}
+
+.carte-multiplicateur {
+  background: #fff1dc;
+  color: #bd7412;
+  border-color: #f5d7a8;
+}
+
+.carte span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.carte.selectionnee {
+  border: 3px solid #2563eb;
+  box-shadow: 0 0 0 3px #2563eb30;
+  transform: translateY(-5px);
+}
+
+/* Résultat du score */
+
+.resultat-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e9e8ef;
+  border-radius: 14px;
+}
+
+.resultat-score p {
+  color: #858595;
+  margin-bottom: 5px;
+}
+
+.resultat-score strong {
+  color: #2563eb;
+  font-size: 28px;
+}
+
+.badge-flip7 {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ========================================
+   CLASSEMENT DES JOUEURS
+======================================== */
+
+.tableau-scores {
+  margin-top: 40px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #e9e8ef;
+  border-radius: 14px;
+}
+
+.tableau-scores h2 {
+  margin-bottom: 20px;
+  color: #20202a;
+}
+
+.tableau-scores table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.tableau-scores th,
+.tableau-scores td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #e9e8ef;
+}
+
+.tableau-scores th {
+  color: #2563eb;
+  background: #eff6ff;
+  white-space: nowrap;
+}
+
+.tableau-scores td:first-child,
+.tableau-scores th:first-child {
+  text-align: left;
+}
+
+.tableau-scores td strong {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.tableau-scores td:last-child {
+  color: #16834d;
+  white-space: nowrap;
+}
+
+/* ========================================
+   LIEN RETOUR À L'ACCUEIL
+======================================== */
+
+.lien-accueil {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.lien-accueil:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  /* Accueil */
+
+  .presentation {
+    margin: 75px auto 40px;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .carte-action {
+    padding: 22px;
+  }
+
+  /* Création */
+
+  .creation {
+    margin: 40px auto;
+  }
+
+  .ajout-joueur {
+    flex-direction: column;
+  }
+
+  .ajout-joueur button {
+    padding: 14px;
+  }
+
+  /* Partie */
+
+  .partie {
+    width: min(100% - 24px, 1000px);
+    margin: 30px auto;
+  }
+
+  .partie header h1 {
+    font-size: 22px;
+  }
+
+  .navigation-manches button {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .grille-joueurs {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+
+  /* Classement */
+
+  .tableau-scores {
+    padding: 12px;
+    overflow-x: auto;
+  }
+
+  .tableau-scores th,
+  .tableau-scores td {
+    padding: 12px 7px;
+    font-size: 12px;
+  }
+}
+
+/* Pages d'authentification */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background: #f3f6fc;
+}
+
+.auth-carte {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.auth-logo {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #2563eb;
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.auth-carte h1 {
+  margin: 0;
+  text-align: center;
+  color: #1e293b;
+  font-size: 28px;
+}
+
+.auth-description {
+  margin: 10px 0 30px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-champ label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-champ input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-champ input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.auth-bouton {
+  width: 100%;
+  margin-top: 5px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.auth-bouton:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.auth-bouton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-pied {
+  margin: 25px 0 0;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.auth-pied a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-pied a:hover {
+  text-decoration: underline;
+}
+
+.auth-erreur,
+.auth-message {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.auth-erreur {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.auth-message {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+@media (max-width: 480px) {
+  .auth-carte {
+    padding: 28px 22px;
+  }
+}
+
+.chargement-auth {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #64748b;
+  font-size: 16px;
+}
+
+.bouton-deconnexion {
+  padding: 10px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bouton-deconnexion:hover {
+  background: #fee2e2;
+}
+
+/* Tableau de bord */
+
+.parties-recentes {
+  width: 100%;
+  max-width: 650px;
+  margin: 45px auto 0;
+}
+
+.parties-titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.parties-titre h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 20px;
+}
+
+.parties-titre span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.aucune-partie {
+  padding: 25px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.aucune-partie p {
+  margin: 0 0 7px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.aucune-partie small,
+.element-partie small {
+  color: #64748b;
+}
+
+.liste-parties {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.element-partie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.element-partie div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.element-partie strong {
+  color: #1e293b;
+}
+
+.statut-partie {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.statut-partie.en-cours {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.statut-partie.terminee {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+@media (max-width: 480px) {
+  .parties-titre h2 {
+    font-size: 17px;
+  }
+
+  .element-partie {
+    padding: 13px;
+  }
+}
+
+
+/* Page des joueurs */
+
+.page-joueurs {
+  min-height: 100vh;
+  padding: 0 25px;
+  background: #f8fafc;
+}
+
+.joueurs-contenu {
+  width: 100%;
+  max-width: 850px;
+  margin: 45px auto;
+}
+
+.retour-accueil {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.joueurs-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.joueurs-entete h1 {
+  margin: 8px 0;
+  color: #1e293b;
+  font-size: 32px;
+}
+
+.joueurs-entete p {
+  margin: 0;
+  color: #64748b;
+}
+
+.nombre-joueurs {
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-ajout-joueur {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.champ-joueur {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.champ-joueur label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.champ-joueur input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.champ-joueur input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-ajout-joueur button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-ajout-joueur button:hover {
+  background: #1d4ed8;
+}
+
+.form-ajout-joueur button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.liste-joueurs {
+  margin-top: 35px;
+}
+
+.liste-joueurs h2 {
+  margin-bottom: 18px;
+  color: #1e293b;
+  font-size: 20px;
+}
+
+.aucun-joueur {
+  padding: 30px;
+  text-align: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.aucun-joueur p {
+  color: #334155;
+  font-weight: 600;
+}
+
+.aucun-joueur small {
+  color: #64748b;
+}
+
+.grille-joueurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.carte-joueur {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: #334155;
+}
+
+.avatar-joueur {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+@media (max-width: 550px) {
+  .joueurs-entete {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-ajout-joueur {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .form-ajout-joueur button {
+    width: 100%;
+  }
+}
+
+/* Création de partie */
+
+.creation-contenu {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.creation-contenu h1 {
+  margin-top: 30px;
+  color: #1e293b;
+}
+
+.creation-contenu > p {
+  color: #64748b;
+}
+
+.selection-joueurs {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.selection-joueurs li {
+  padding: 14px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.selection-joueurs li.joueur-selectionne {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.selection-joueurs label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: #334155;
+  font-weight: 600;
+}
+
+.selection-joueurs input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.indication-joueurs {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.indicateur-modification {
+  color: #d97706;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.indication-joueurs {
+  color: #d97706;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.bouton-demarrer:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fin-partie {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 25px;
+  text-align: center;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 12px;
+}
+
+.fin-partie h2 {
+  color: #15803d;
+  margin-bottom: 10px;
+}
+
+.fin-partie p {
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.fin-partie strong {
+  color: #15803d;
+  font-size: 20px;
+}
