@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { supabase } from "../lib/supabase";
@@ -15,6 +16,17 @@ function CreerPartie() {
   const [erreur, setErreur] = useState("");
   const [chargement, setChargement] = useState(true);
   const [creationEnCours, setCreationEnCours] = useState(false);
+
+  // Filtrer les joueurs selon le texte recherché
+  const joueursFiltres = joueursDisponibles.filter((joueur) =>
+    joueur.nom.toLowerCase().includes(nomJoueur.trim().toLowerCase())
+  );
+
+  // Vérifier si le nom existe déjà
+  const joueurExiste = joueursDisponibles.some(
+    (joueur) =>
+      joueur.nom.toLowerCase() === nomJoueur.trim().toLowerCase()
+  );
 
   // Charger les joueurs enregistrés
   useEffect(() => {
@@ -40,7 +52,7 @@ function CreerPartie() {
     chargerJoueurs();
   }, [utilisateur]);
 
-  // Ajouter un joueur à la sélection
+  // Sélectionner ou désélectionner un joueur
   function selectionnerJoueur(joueur) {
     const dejaSelectionne = joueursSelectionnes.some(
       (j) => j.id === joueur.id
@@ -106,6 +118,7 @@ function CreerPartie() {
     // Sélectionner automatiquement le nouveau joueur
     setJoueursSelectionnes([...joueursSelectionnes, data]);
 
+    // Vider le champ de recherche
     setNomJoueur("");
   }
 
@@ -243,41 +256,75 @@ function CreerPartie() {
           Sélectionne les joueurs qui participeront à cette partie.
         </p>
 
+        {/* Recherche et ajout de joueurs */}
         <section className="formulaire-joueur">
-          <label htmlFor="nomJoueur">Ajouter un nouveau joueur</label>
+          <label htmlFor="nomJoueur">
+            
+          </label>
 
           <div className="ajout-joueur">
             <input
               id="nomJoueur"
               type="text"
-              placeholder="Ex. Félix"
+              placeholder="Rechercher ou ajouter un joueur..."
               maxLength={50}
               value={nomJoueur}
-              onChange={(e) => setNomJoueur(e.target.value)}
+              onChange={(e) => {
+                setNomJoueur(e.target.value);
+                setErreur("");
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
-                  ajouterJoueur();
+
+                  if (nomJoueur.trim() && !joueurExiste) {
+                    ajouterJoueur();
+                  }
                 }
               }}
             />
 
-            <button type="button" onClick={ajouterJoueur}>
+            <button
+              type="button"
+              onClick={ajouterJoueur}
+              disabled={!nomJoueur.trim() || joueurExiste}
+            >
               Ajouter
             </button>
           </div>
         </section>
 
+        {/* Messages d'erreur */}
         {erreur && (
           <p className="message-erreur">{erreur}</p>
         )}
 
+        {/* Bouton démarrer avant la liste */}
+        <button
+          className="bouton-demarrer bouton-demarrer-fixe"
+          onClick={demarrerPartie}
+          disabled={joueursSelectionnes.length < 2 || creationEnCours}
+        >
+          {creationEnCours
+            ? "Création de la partie..."
+            : "Démarrer la partie →"}
+        </button>
+
+        {joueursSelectionnes.length < 2 && (
+          <p className="indication-joueurs">
+            Sélectionne au moins 2 joueurs pour commencer.
+          </p>
+        )}
+
+        {/* Liste des joueurs */}
         <section className="liste-joueurs">
           <h2>
             Mes joueurs ({joueursSelectionnes.length} sélectionnés)
           </h2>
 
-          {chargement && <p>Chargement des joueurs...</p>}
+          {chargement && (
+            <p>Chargement des joueurs...</p>
+          )}
 
           {!chargement && joueursDisponibles.length === 0 && (
             <p className="liste-vide">
@@ -285,9 +332,9 @@ function CreerPartie() {
             </p>
           )}
 
-          {!chargement && joueursDisponibles.length > 0 && (
+          {!chargement && joueursFiltres.length > 0 && (
             <ul className="selection-joueurs">
-              {joueursDisponibles.map((joueur) => {
+              {joueursFiltres.map((joueur) => {
                 const selectionne = joueursSelectionnes.some(
                   (j) => j.id === joueur.id
                 );
@@ -311,23 +358,15 @@ function CreerPartie() {
               })}
             </ul>
           )}
+
+          {!chargement &&
+            joueursDisponibles.length > 0 &&
+            joueursFiltres.length === 0 && (
+              <p className="liste-vide">
+                Aucun joueur trouvé. Tu peux l'ajouter avec le bouton Ajouter.
+              </p>
+            )}
         </section>
-
-        <button
-          className="bouton-demarrer"
-          onClick={demarrerPartie}
-          disabled={joueursSelectionnes.length < 2 || creationEnCours}
-        >
-          {creationEnCours
-            ? "Création de la partie..."
-            : "Démarrer la partie →"}
-        </button>
-
-        {joueursSelectionnes.length < 2 && (
-          <p className="indication-joueurs">
-            Sélectionne au moins 2 joueurs pour commencer.
-          </p>
-        )}
       </section>
     </main>
   );

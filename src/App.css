@@ -1262,3 +1262,122 @@ footer {
   color: #15803d;
   font-size: 20px;
 }
+
+
+/* Sélection des cartes */
+
+.entete-selection-cartes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bouton-retour-joueurs {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .fenetre-selection-cartes {
+    position: fixed;
+    inset: 8px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+
+    background: #f8faff;
+    border-radius: 18px;
+    box-shadow: 0 0 0 100vmax #00000070;
+
+    overflow-y: auto;
+  }
+
+  .entete-selection-cartes {
+    position: sticky;
+    top: -18px;
+    z-index: 2;
+
+    margin: -18px -18px 15px;
+    padding: 18px;
+
+    background: white;
+    border-bottom: 1px solid #e9e8ef;
+  }
+
+  .entete-selection-cartes h2 {
+    margin: 0;
+    font-size: 19px;
+  }
+
+  .bouton-retour-joueurs {
+    display: block;
+    padding: 10px 13px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .fenetre-selection-cartes .grille-cartes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .fenetre-selection-cartes .carte {
+    width: 100%;
+    height: 72px;
+    font-size: 22px;
+    border-radius: 12px;
+  }
+
+  .fenetre-selection-cartes .resultat-score {
+    margin-top: 20px;
+    padding: 18px;
+  }
+
+  .fenetre-selection-cartes .resultat-score strong {
+    font-size: 30px;
+  }
+
+  .bouton-confirmer-cartes {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 18px;
+    flex-shrink: 0;
+  }
+}
+
+/* Positionnement normal sur ordinateur */
+.bouton-demarrer-fixe {
+  position: relative;
+}
+
+/* Position fixe sur téléphone */
+@media (max-width: 768px) {
+  .bouton-demarrer-fixe {
+    position: fixed;
+    bottom: calc(15px + env(safe-area-inset-bottom));
+    left: 15px;
+    right: 15px;
+    width: calc(100% - 30px);
+    z-index: 1000;
+    margin: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Espace pour ne pas cacher les derniers joueurs */
+  .creation-contenu {
+    padding-bottom: 110px;
+  }
+}

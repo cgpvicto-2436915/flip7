@@ -296,6 +296,7 @@ function Partie() {
     }));
 
     setEnregistrement(false);
+    setJoueurSelectionne(null);
   }
 
   // Calculer le score total avec les cartes enregistrées
@@ -436,6 +437,13 @@ function Partie() {
     setErreur("");
   }
 
+  // Fermer la sélection des cartes et revenir à la liste des joueurs
+  function retournerAuxJoueurs() {
+    if (enregistrement) return;
+    setJoueurSelectionne(null);
+    setErreur("");
+  }
+
   // Changer de manche
   function changerManche(nouvelleManche) {
     if (nouvelleManche < 1 || enregistrement) return;
@@ -478,11 +486,12 @@ function Partie() {
 
   return (
     <main className="partie">
-      <header>
+      <header className="entete-partie">
         <h1>Ma partie de Flip 7</h1>
-        <span>
-          Code : {code} · Manche {manche}
-        </span>
+        <div className="info-partie">
+          <span>Code : {code}</span>
+          <span>Manche {manche}</span>
+        </div>
       </header>
 
       {partieTerminee && (
@@ -575,22 +584,27 @@ function Partie() {
       )}
 
       {!partieTerminee && joueurSelectionne && (
-        <section>
-          <h2>
-            Cartes de {
-              joueurs.find((j) => j.id === joueurSelectionne)?.nom
-            }
-          </h2>
+        <section className="fenetre-selection-cartes">
+          <div className="entete-selection-cartes">
+            <h2>
+              Cartes de {
+                joueurs.find((j) => j.id === joueurSelectionne)?.nom
+              }
+            </h2>
+
+            <button
+              type="button"
+              className="bouton-retour-joueurs"
+              onClick={retournerAuxJoueurs}
+              disabled={enregistrement}
+            >
+              ← Joueurs
+            </button>
+          </div>
 
           {joueurConfirme && !modificationsEnAttente && (
             <p className="auth-message">
               Cartes confirmées. Tu peux encore les modifier.
-            </p>
-          )}
-
-          {modificationsEnAttente && (
-            <p className="indication-joueurs">
-              Modifications en attente d'enregistrement.
             </p>
           )}
 
@@ -600,7 +614,7 @@ function Partie() {
           />
 
           <button
-            className="bouton-demarrer"
+            className="bouton-demarrer bouton-confirmer-cartes"
             onClick={confirmerCartes}
             disabled={
               enregistrement ||
