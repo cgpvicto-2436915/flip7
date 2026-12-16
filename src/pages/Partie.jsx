@@ -493,6 +493,9 @@ function Partie() {
           <span>Manche {manche}</span>
         </div>
       </header>
+        <Link to="/" className="retour-accueil">
+          ← Retour à l'accueil
+        </Link>
 
       {partieTerminee && (
         <section className="fin-partie">
@@ -678,10 +681,6 @@ function Partie() {
           </tbody>
         </table>
       </section>
-
-      <Link to="/" className="lien-accueil">
-        Retour à l'accueil
-      </Link>
     </main>
   );
 }
