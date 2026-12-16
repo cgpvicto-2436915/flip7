@@ -1229,22 +1229,46 @@ footer {
     grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   }
 
-  /* Classement */
+/* Classement - Téléphone */
 
-  .tableau-scores {
-    padding: 12px;
-    overflow-x: auto;
-  }
+.tableau-scores {
+  margin-top: 25px;
+  padding: 8px 5px;
+  width: 100%;
+  overflow: hidden;
+}
 
-  .tableau-scores table {
-    min-width: 490px;
-  }
+.tableau-scores h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
 
-  .tableau-scores th,
-  .tableau-scores td {
-    padding: 12px 7px;
-    font-size: 12px;
-  }
+.tableau-scores table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.tableau-scores th,
+.tableau-scores td {
+  padding: 10px 2px;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.tableau-scores th {
+  font-size: 9px;
+}
+
+.tableau-scores td strong {
+  font-size: 13px;
+}
+
+.tableau-scores td:last-child {
+  font-size: 9px;
+  white-space: nowrap;
+}
 
   /* Gestion des joueurs */
 
