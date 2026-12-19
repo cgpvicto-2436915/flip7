@@ -5,34 +5,47 @@ function SelectionCartes({ cartes, onCartesChange }) {
   const cartesNumeriques = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const cartesBonus = [2, 4, 6, 8, 10];
 
+  // Vérifier si deux cartes sont identiques
+  function memeCarte(carteA, carteB) {
+    if (carteA.type !== carteB.type) return false;
+
+    // Le multiplicateur n'a pas de valeur
+    if (carteA.type === "multiplicateur") return true;
+
+    return carteA.valeur === carteB.valeur;
+  }
+
   function ajouterCarte(carte) {
-    const dejaSelectionnee = cartes.some(
-      (c) => c.type === carte.type && c.valeur === carte.valeur
+    const dejaSelectionnee = cartes.some((c) =>
+      memeCarte(c, carte)
     );
 
     if (dejaSelectionnee) {
       onCartesChange(
-        cartes.filter(
-          (c) => !(c.type === carte.type && c.valeur === carte.valeur)
-        )
+        cartes.filter((c) => !memeCarte(c, carte))
       );
-    } else {
-      const nombreCartesNumeriques = cartes.filter(
-        (c) => c.type === "nombre"
-      ).length;
-
-      if (carte.type === "nombre" && nombreCartesNumeriques >= 7) {
-        return;
-      }
-
-      onCartesChange([...cartes, carte]);
+      return;
     }
+
+    const nombreCartesNumeriques = cartes.filter(
+      (c) => c.type === "nombre"
+    ).length;
+
+    if (carte.type === "nombre" && nombreCartesNumeriques >= 7) {
+      return;
+    }
+
+    onCartesChange([...cartes, carte]);
   }
 
   function estSelectionnee(type, valeur) {
-    return cartes.some(
-      (c) => c.type === type && c.valeur === valeur
-    );
+    return cartes.some((carte) => {
+      if (carte.type !== type) return false;
+
+      if (type === "multiplicateur") return true;
+
+      return carte.valeur === valeur;
+    });
   }
 
   const resultat = calculerScore(cartes);
@@ -66,9 +79,7 @@ function SelectionCartes({ cartes, onCartesChange }) {
 
         <button
           className={`carte carte-multiplicateur ${
-            estSelectionnee("multiplicateur", undefined)
-              ? "selectionnee"
-              : ""
+            estSelectionnee("multiplicateur") ? "selectionnee" : ""
           }`}
           onClick={() => ajouterCarte({ type: "multiplicateur" })}
         >

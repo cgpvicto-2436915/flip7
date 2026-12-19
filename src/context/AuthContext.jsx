@@ -9,23 +9,42 @@ export function AuthProvider({ children }) {
   const [chargement, setChargement] = useState(true);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (error) {
-        console.error(error);
-      }
+    let evenementAuthentificationRecu = false;
+    let actif = true;
 
-      setSession(data?.session ?? null);
-      setChargement(false);
-    });
-
+    // Écouter les changements avant de récupérer la session
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-      setChargement(false);
+    } = supabase.auth.onAuthStateChange((_event, nouvelleSession) => {
+      evenementAuthentificationRecu = true;
+
+      if (actif) {
+        setSession(nouvelleSession);
+        setChargement(false);
+      }
     });
 
-    return () => subscription.unsubscribe();
+    // Récupérer la session initiale
+    async function chargerSession() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error) {
+        console.error("Erreur de récupération de session :", error);
+      }
+
+      // Ne pas écraser une session plus récente reçue par l'écouteur
+      if (actif && !evenementAuthentificationRecu) {
+        setSession(data?.session ?? null);
+        setChargement(false);
+      }
+    }
+
+    chargerSession();
+
+    return () => {
+      actif = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   return (

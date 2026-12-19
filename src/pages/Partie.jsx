@@ -612,6 +612,7 @@ function Partie() {
           )}
 
           <SelectionCartes
+            key={joueurSelectionne}
             cartes={cartesActuelles}
             onCartesChange={modifierCartes}
           />
