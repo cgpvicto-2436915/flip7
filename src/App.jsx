@@ -9,6 +9,8 @@ import Partie from "./pages/Partie";
 
 import RouteProtegee from "./components/RouteProtegee";
 import Joueurs from "./pages/Joueurs";
+import RejoindrePartie from "./pages/REjoindrePartie";
+import SuiviPartie from "./pages/SuiviPartie";
 
 function App() {
   return (
@@ -17,6 +19,16 @@ function App() {
         <Route path="/" element={<Accueil />} />
         <Route path="/inscription" element={<Inscription />} />
         <Route path="/connexion" element={<Connexion />} />
+
+        <Route
+          path="/rejoindre-partie"
+          element={<RejoindrePartie />}
+        />
+
+        <Route
+          path="/suivi/:code"
+          element={<SuiviPartie />}
+        />
 
         <Route
           path="/creer-partie"

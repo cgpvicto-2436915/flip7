@@ -97,6 +97,20 @@ function Accueil() {
 
           <span className="fleche">→</span>
         </Link>
+
+        <Link
+          to="/rejoindre-partie"
+          className="carte-action secondaire"
+        >
+          <span className="icone-action">👁</span>
+
+          <span className="texte-action">
+            <strong>Suivre une partie</strong>
+            <small>Rejoindre avec un code</small>
+          </span>
+
+          <span className="fleche">→</span>
+        </Link>
       </section>
 
       <section className="parties-recentes">
