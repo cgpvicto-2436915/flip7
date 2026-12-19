@@ -9,7 +9,7 @@ import Partie from "./pages/Partie";
 
 import RouteProtegee from "./components/RouteProtegee";
 import Joueurs from "./pages/Joueurs";
-import RejoindrePartie from "./pages/REjoindrePartie";
+import RejoindrePartie from "./pages/JoindrePartie";
 import SuiviPartie from "./pages/SuiviPartie";
 
 function App() {
