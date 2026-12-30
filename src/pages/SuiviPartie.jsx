@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { supabase } from "../lib/supabase";
+import BoutonJoueur from "../components/BoutonJoueur";
 import { calculerScore } from "../utils/calculerScore";
 
 function SuiviPartie() {
@@ -196,31 +197,9 @@ function SuiviPartie() {
         </p>
       </section>
 
-      <section className="suivi-classement">
-        <h2>Classement</h2>
-        <div className="suivi-tableau">
-        <div className="suivi-ligne suivi-titres">
-            <span>Joueur</span>
-            <span>Manche</span>
-            <span>Total</span>
-            <span>Restant</span>
-        </div>
-
-        {classement.map((joueur, index) => (
-            <div className="suivi-ligne" key={joueur.id}>
-            <span className="suivi-nom">
-                <strong>{index + 1}.</strong> {joueur.nom}
-                {joueur.confirme && (
-                <span className="suivi-confirme"> ✓</span>
-                )}
-            </span>
-
-            <strong>{joueur.scoreManche}</strong>
-            <strong>{joueur.total}</strong>
-            <strong>{joueur.restant}</strong>
-            </div>
-        ))}
-        </div>
+      <section className="mt-5 space-y-2">
+        <div className="flex items-center justify-between"><h2>Classement</h2><span className="text-lg text-gray-600">Objectif : 200 pts</span></div>
+        {classement.map(joueur => <BoutonJoueur key={joueur.id} joueur={joueur} confirme={joueur.confirme} />)}
       </section>
 
       <p className="suivi-actualisation">

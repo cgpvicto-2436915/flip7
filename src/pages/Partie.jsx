@@ -2,6 +2,7 @@
 import { useLocation, useParams, Link } from "react-router";
 import { useEffect, useState } from "react";
 import SelectionCartes from "../components/SelectionCartes";
+import BoutonJoueur from "../components/BoutonJoueur";
 import { calculerScore } from "../utils/calculerScore";
 import { supabase } from "../lib/supabase";
 
@@ -550,137 +551,32 @@ function Partie() {
         </p>
       )}
 
-      {!partieTerminee && (
-        <section className="selection-joueurs">
-          <h2>Choisir un joueur</h2>
-
-          <div className="grille-joueurs">
-            {joueurs.map((joueur) => {
-              const confirme = Boolean(confirmations[joueur.id]);
-              const modifie = cartesModifiees(joueur.id);
-
-              return (
-                <button
-                  key={joueur.id}
-                  className={`bouton-joueur ${
-                    joueurSelectionne === joueur.id ? "selectionne" : ""
-                  } ${
-                    confirme && !modifie ? "cartes-saisies" : ""
-                  }`}
-                  onClick={() => selectionnerJoueur(joueur.id)}
-                  disabled={enregistrement}
-                >
-                  <span>{joueur.nom}</span>
-
-                  {confirme && !modifie && (
-                    <span className="crochet-vert">✓</span>
-                  )}
-
-                  {modifie && (
-                    <span className="indicateur-modification">*</span>
-                  )}
+      <section className="mt-5 space-y-2">
+        <div className="mb-3 flex items-center justify-between">
+          <h2>{partieTerminee ? "Classement final" : "Classement"}</h2>
+          <span className="text-lg text-gray-600">Objectif : 200 pts</span>
+        </div>
+        {classement.map(joueur => {
+          const confirme = Boolean(confirmations[joueur.id]);
+          const modifie = cartesModifiees(joueur.id);
+          const selectionne = joueurSelectionne === joueur.id;
+          return <div key={joueur.id}>
+            <BoutonJoueur joueur={joueur} selectionne={selectionne} confirme={confirme && !modifie} modifie={modifie} disabled={enregistrement} onClick={partieTerminee ? undefined : () => selectionnerJoueur(joueur.id)} />
+            {!partieTerminee && selectionne && (
+              <section className="mt-2 rounded-xl border border-primary/30 bg-primary-light/30 p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xl font-semibold">Cartes de {joueur.nom}</h3>
+                  <button type="button" className="text-base text-primary" onClick={retournerAuxJoueurs} disabled={enregistrement}>Fermer</button>
+                </div>
+                {joueurConfirme && !modificationsEnAttente && <p className="mt-2 text-base text-green-700">Cartes confirmées. Tu peux encore les modifier.</p>}
+                <SelectionCartes cartes={cartesActuelles} onCartesChange={modifierCartes} />
+                <button type="button" className="mt-3 w-full rounded-xl bg-primary p-3 text-lg font-semibold text-white disabled:opacity-50" onClick={confirmerCartes} disabled={enregistrement || (!modificationsEnAttente && joueurConfirme)}>
+                  {enregistrement ? "Enregistrement..." : joueurConfirme ? "Confirmer les modifications" : "Confirmer les cartes"}
                 </button>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {!partieTerminee && joueurSelectionne && (
-        <section className="fenetre-selection-cartes">
-          <div className="entete-selection-cartes">
-            <h2>
-              Cartes de {
-                joueurs.find((j) => j.id === joueurSelectionne)?.nom
-              }
-            </h2>
-
-            <button
-              type="button"
-              className="bouton-retour-joueurs"
-              onClick={retournerAuxJoueurs}
-              disabled={enregistrement}
-            >
-              ← Joueurs
-            </button>
-          </div>
-
-          {joueurConfirme && !modificationsEnAttente && (
-            <p className="auth-message">
-              Cartes confirmées. Tu peux encore les modifier.
-            </p>
-          )}
-
-          <SelectionCartes
-            key={joueurSelectionne}
-            cartes={cartesActuelles}
-            onCartesChange={modifierCartes}
-          />
-
-          <button
-            className="bouton-demarrer bouton-confirmer-cartes"
-            onClick={confirmerCartes}
-            disabled={
-              enregistrement ||
-              (!modificationsEnAttente && joueurConfirme)
-            }
-          >
-            {enregistrement
-              ? "Enregistrement..."
-              : joueurConfirme
-                ? "Confirmer les modifications"
-                : "Confirmer les cartes"}
-          </button>
-        </section>
-      )}
-
-      <section className="tableau-scores">
-        <h2>
-          {partieTerminee
-            ? "Classement final"
-            : "Classement des joueurs"}
-        </h2>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Joueur</th>
-              <th>Manche {Math.max(1, manche - 1)}</th>
-              <th>Manche {manche}</th>
-              <th>Total</th>
-              <th>Restant</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {classement.map((joueur, index) => {
-              const manchePrecedente = Math.max(1, manche - 1);
-
-              const scorePrecedent = calculerScore(
-                cartesEnregistrees[manchePrecedente]?.[joueur.id] || []
-              ).score;
-
-              const scoreActuel = calculerScore(
-                cartesEnregistrees[manche]?.[joueur.id] || []
-              ).score;
-
-              return (
-                <tr key={joueur.id}>
-                  <td>
-                    {partieTerminee && index === 0 ? "🏆 " : ""}
-                    {joueur.nom}
-                  </td>
-                  <td>{scorePrecedent}</td>
-                  <td>{scoreActuel}</td>
-                  <td>
-                    <strong>{joueur.total}</strong>
-                  </td>
-                  <td>{Math.max(0, 200 - joueur.total)} pts</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+              </section>
+            )}
+          </div>;
+        })}
       </section>
     </main>
   );

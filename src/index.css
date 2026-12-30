@@ -1,3 +1,13 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css" important;
+
+@theme {
+  --color-primary: #7047eb;
+  --color-primary-light: #eee9ff;
+  --color-primary-dark: #5733c7;
+  --color-text-main: #20202a;
+}
+
 * {
   margin: 0;
   padding: 0;
