@@ -1722,3 +1722,18 @@ select {
   }
 }
 
+
+/* Suivi mobile portrait */
+.suivi-compact-classement { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.suivi-compact-classement > div:first-child { display: flex; align-items: center; justify-content: space-between; }
+@media (max-width: 600px) {
+  .suivi-partie { width: calc(100% - 24px); min-height: 100dvh; }
+  .suivi-entete { padding: 10px 0; }
+  .suivi-presentation { margin: 10px 0; }
+  .suivi-presentation h1 { margin: 4px 0; font-size: 24px; }
+  .suivi-presentation p { margin: 2px 0; }
+  .suivi-compact-classement { margin-top: 12px; gap: 4px; }
+  .suivi-compact-classement > div:not(:first-child) { min-height: 40px !important; }
+  .suivi-actualisation { margin: 8px 0 0; }
+  .suivi-partie > p.text-sm { margin: 2px 0; }
+}

@@ -12,6 +12,46 @@ function SuiviPartie() {
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
   const [afficherFin, setAfficherFin] = useState(false);
+  const [veille, setVeille] = useState("inactive");
+
+  // Garder l'écran allumé uniquement pendant le suivi d'une partie active.
+  useEffect(() => {
+    if (!partie || partie.statut === "terminee") return;
+    let actif = true;
+    let verrou = null;
+    if (!("wakeLock" in navigator)) {
+      setVeille("indisponible");
+      return;
+    }
+    async function activer() {
+      if (!actif || document.visibilityState !== "visible" || verrou) return;
+      try {
+        const nouveau = await navigator.wakeLock.request("screen");
+        if (!actif || document.visibilityState !== "visible") {
+          await nouveau.release();
+          return;
+        }
+        verrou = nouveau;
+        nouveau.addEventListener("release", () => {
+          if (verrou === nouveau) verrou = null;
+          if (actif) setVeille("inactive");
+        });
+        setVeille("active");
+      } catch {
+        if (actif) setVeille("inactive");
+      }
+    }
+    function visibilite() {
+      if (document.visibilityState === "visible") activer();
+    }
+    activer();
+    document.addEventListener("visibilitychange", visibilite);
+    return () => {
+      actif = false;
+      document.removeEventListener("visibilitychange", visibilite);
+      verrou?.release();
+    };
+  }, [Boolean(partie && partie.statut !== "terminee")]);
 
   useEffect(() => {
     let actif = true;
@@ -197,15 +237,16 @@ function SuiviPartie() {
         </p>
       </section>
 
-      <section className="mt-5 space-y-2">
+      <section className="suivi-compact-classement">
         <div className="flex items-center justify-between"><h2>Classement</h2><span className="text-lg text-gray-600">Objectif : 200 pts</span></div>
-        {classement.map(joueur => <BoutonJoueur key={joueur.id} joueur={joueur} confirme={joueur.confirme} />)}
+        {classement.map(joueur => <BoutonJoueur key={joueur.id} joueur={joueur} confirme={joueur.confirme} compact />)}
       </section>
 
       <p className="suivi-actualisation">
         <span className="suivi-point-actif" />
         Actualisation automatique
       </p>
+      {partie.statut !== "terminee" && <p className="text-sm text-gray-600">{veille === "active" ? "☀ Écran maintenu allumé" : "Le maintien de l’écran allumé n’est pas actif."}</p>}
     </main>
   );
 }

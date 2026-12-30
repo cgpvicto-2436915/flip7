@@ -34,6 +34,15 @@ function Partie() {
   const [erreur, setErreur] = useState("");
   const [partieTerminee, setPartieTerminee] = useState(false);
 
+  useEffect(() => {
+    if (joueurSelectionne === null) return;
+    function fermerAvecEscape(e) {
+      if (e.key === "Escape" && !enregistrement) setJoueurSelectionne(null);
+    }
+    window.addEventListener("keydown", fermerAvecEscape);
+    return () => window.removeEventListener("keydown", fermerAvecEscape);
+  }, [joueurSelectionne, enregistrement]);
+
   // Charger les données de la partie
   useEffect(() => {
     async function chargerPartie() {
@@ -562,22 +571,26 @@ function Partie() {
           const selectionne = joueurSelectionne === joueur.id;
           return <div key={joueur.id}>
             <BoutonJoueur joueur={joueur} selectionne={selectionne} confirme={confirme && !modifie} modifie={modifie} disabled={enregistrement} onClick={partieTerminee ? undefined : () => selectionnerJoueur(joueur.id)} />
-            {!partieTerminee && selectionne && (
-              <section className="mt-2 rounded-xl border border-primary/30 bg-primary-light/30 p-3">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-xl font-semibold">Cartes de {joueur.nom}</h3>
-                  <button type="button" className="text-base text-primary" onClick={retournerAuxJoueurs} disabled={enregistrement}>Fermer</button>
-                </div>
-                {joueurConfirme && !modificationsEnAttente && <p className="mt-2 text-base text-green-700">Cartes confirmées. Tu peux encore les modifier.</p>}
-                <SelectionCartes cartes={cartesActuelles} onCartesChange={modifierCartes} />
-                <button type="button" className="mt-3 w-full rounded-xl bg-primary p-3 text-lg font-semibold text-white disabled:opacity-50" onClick={confirmerCartes} disabled={enregistrement || (!modificationsEnAttente && joueurConfirme)}>
-                  {enregistrement ? "Enregistrement..." : joueurConfirme ? "Confirmer les modifications" : "Confirmer les cartes"}
-                </button>
-              </section>
-            )}
+
           </div>;
         })}
       </section>
+      {!partieTerminee && joueurSelectionne !== null && (
+        <div className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/60 p-2 sm:items-center sm:p-4" onClick={retournerAuxJoueurs}>
+          <section role="dialog" aria-modal="true" aria-label="Sélection des cartes" className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xl font-semibold">Cartes de {classement.find(j => j.id === joueurSelectionne)?.nom}</h3>
+              <button type="button" autoFocus className="rounded-lg bg-gray-100 px-3 py-2 text-base font-semibold" onClick={retournerAuxJoueurs} disabled={enregistrement}>Fermer ✕</button>
+            </div>
+            {joueurConfirme && !modificationsEnAttente && <p className="mt-2 text-base text-green-700">Cartes confirmées. Tu peux encore les modifier.</p>}
+            <SelectionCartes cartes={cartesActuelles} onCartesChange={modifierCartes} />
+            <button type="button" className="mt-3 w-full rounded-xl bg-primary p-3 text-lg font-semibold text-white disabled:opacity-50" onClick={confirmerCartes} disabled={enregistrement || (!modificationsEnAttente && joueurConfirme)}>
+              {enregistrement ? "Enregistrement..." : joueurConfirme ? "Confirmer les modifications" : "Confirmer les cartes"}
+            </button>
+          </section>
+        </div>
+      )}
+
     </main>
   );
 }

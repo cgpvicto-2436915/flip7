@@ -21,7 +21,7 @@ function SelectionCartes({ cartes, onCartesChange }) {
       {options.map(carte => {
         const active = estSelectionnee(carte.type, carte.valeur);
         const limite = carte.type === 'nombre' && !active && cartes.filter(c => c.type === 'nombre').length >= 7;
-        return <button key={`${carte.type}-${carte.valeur}`} type="button" aria-pressed={active} disabled={limite} onClick={() => ajouterCarte(carte)} className={`flex min-h-14 items-center justify-center rounded-lg border text-2xl font-semibold transition-colors ${active ? 'border-primary bg-primary text-white' : 'border-primary/20 bg-white text-text-main'} disabled:opacity-40`}>{carte.label}</button>;
+        return <button key={`${carte.type}-${carte.valeur}`} type="button" aria-pressed={active} disabled={limite} onClick={() => ajouterCarte(carte)} className={`flex min-h-16 items-center justify-center rounded-lg border text-3xl font-bold transition-colors ${active ? 'border-primary bg-primary text-white' : 'border-primary/20 bg-white text-text-main'} disabled:opacity-40`}>{carte.label}</button>;
       })}
     </div>
     <button type="button" aria-pressed={cartes.length === 0} onClick={() => onCartesChange([])} className={`mt-2 w-full rounded-lg border p-3 text-lg font-semibold ${cartes.length === 0 ? 'border-primary bg-primary text-white' : 'border-primary/30 bg-white text-primary'}`}>Zéro carte</button>
