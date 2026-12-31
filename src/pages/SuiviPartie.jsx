@@ -130,7 +130,7 @@ function SuiviPartie() {
           carte.manche_id === manche.id
       );
 
-      const score = calculerScore(cartesManche).score;
+      const score = calculerScore(cartesManche, partie.version || "classique").score;
 
       total += score;
 
@@ -156,7 +156,7 @@ function SuiviPartie() {
   }).sort((a, b) => b.total - a.total);
 
   return (
-    <main className="suivi-partie">
+    <main className={`suivi-partie ${partie.version === "vengeance" ? "theme-vengeance" : ""}`}>
 
 
         {partie.statut === "terminee" && afficherFin && (
@@ -225,7 +225,7 @@ function SuiviPartie() {
 
       <section className="suivi-presentation">
         <span className="surtitre">
-          SUIVI DE PARTIE
+          SUIVI DE PARTIE {partie.version === "vengeance" && "• VENGEANCE"}
         </span>
 
         <h1>Partie {partie.code}</h1>

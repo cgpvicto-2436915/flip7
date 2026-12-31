@@ -17,3 +17,18 @@
 body {
   font-family: Arial, sans-serif;
 }
+/* Palette réservée aux parties Vengeance, sans toucher aux autres pages. */
+.theme-vengeance {
+  --color-primary: #c43d3b;
+  --color-primary-light: #fff0e8;
+  --color-primary-dark: #982b2b;
+}
+.theme-vengeance .entete-partie,
+.theme-vengeance .suivi-presentation {
+  border-bottom: 3px solid #c43d3b;
+  padding-bottom: .75rem;
+}
+.theme-vengeance .entete-partie h1,
+.theme-vengeance .suivi-presentation h1,
+.theme-vengeance .logo-violet,
+.theme-vengeance .surtitre { color: #c43d3b; }

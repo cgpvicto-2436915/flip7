@@ -1,5 +1,5 @@
 
-import { useLocation, useParams, Link } from "react-router";
+import { useLocation, useParams, Link, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import SelectionCartes from "../components/SelectionCartes";
 import BoutonJoueur from "../components/BoutonJoueur";
@@ -8,6 +8,11 @@ import { supabase } from "../lib/supabase";
 
 function Partie() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [version, setVersion] = useState("classique");
+  const [ajout, setAjout] = useState(false);
+  const [disponibles, setDisponibles] = useState([]);
+  const [nouveauNom, setNouveauNom] = useState("");
   const { id } = useParams();
 
   // Priorité à l'identifiant dans l'URL
@@ -57,7 +62,7 @@ function Partie() {
 
       const { data: partie, error: erreurPartie } = await supabase
         .from("parties")
-        .select("id, code, statut")
+        .select("id, code, statut, version")
         .eq("id", partieId)
         .single();
 
@@ -69,6 +74,7 @@ function Partie() {
       }
 
       setCode(partie.code);
+      setVersion(partie.version || "classique");
       setPartieTerminee(partie.statut === "terminee");
 
       const { data: associations, error: erreurJoueurs } =
@@ -314,7 +320,7 @@ function Partie() {
     return Object.values(cartesEnregistrees).reduce(
       (total, mancheCartes) => {
         const cartes = mancheCartes[joueurId] || [];
-        return total + calculerScore(cartes).score;
+        return total + calculerScore(cartes, version).score;
       },
       0
     );
@@ -438,6 +444,38 @@ function Partie() {
     setEnregistrement(false);
   }
 
+  async function ouvrirAjout() {
+    if (ajout) { setAjout(false); return; }
+    setErreur("");
+    const { data, error } = await supabase.from("joueurs").select("id, nom").order("nom");
+    if(error) { setErreur("Impossible de charger les joueurs."); return; }
+    setDisponibles(data || []); setAjout(true);
+  }
+  async function ajouterJoueur(id) {
+    if(enregistrement || manche !== manches.length) return;
+    setEnregistrement(true);
+    try {
+      const { data: { user }, error: erreurUtilisateur } = await supabase.auth.getUser();
+      if (erreurUtilisateur || !user) throw new Error("Tu dois être connecté pour ajouter un joueur.");
+      let joueur = disponibles.find(j=>String(j.id)===String(id));
+      if(!joueur) {
+        if(!nouveauNom.trim()) throw new Error("Entre un nom de joueur.");
+        if(disponibles.some(j=>j.nom.toLowerCase()===nouveauNom.trim().toLowerCase())) throw new Error("Ce nom existe déjà. Sélectionne le joueur dans la liste.");
+        const {data,error}=await supabase.from("joueurs").insert({nom:nouveauNom.trim(),maitre_id:user.id}).select("id, nom").single();
+        if(error) throw error; joueur=data;
+      }
+      if(joueurs.some(j=>j.joueurId===joueur.id)) throw new Error("Ce joueur participe déjà.");
+      const ordre=Math.max(0,...joueurs.map(j=>j.ordre))+1;
+      const {data,error}=await supabase.from("parties_joueurs").insert({partie_id:partieId,joueur_id:joueur.id,maitre_id:user.id,ordre}).select("id").single();
+      if(error) throw error;
+      setJoueurs(old=>[...old,{id:data.id,joueurId:joueur.id,nom:joueur.nom,ordre}]);
+      setCartesEnregistrees(old=>({...old,[manche]:{...old[manche],[data.id]:[]}}));
+      setCartesTemporaires(old=>({...old,[manche]:{...old[manche],[data.id]:[]}}));
+      setNouveauNom(""); setAjout(false); setErreur("");
+    } catch(e) { setErreur(e.message || "Impossible d'ajouter le joueur."); }
+    finally { setEnregistrement(false); }
+  }
+
   // Sélectionner un joueur
   function selectionnerJoueur(joueurId) {
     setJoueurSelectionne((actuel) =>
@@ -467,7 +505,7 @@ function Partie() {
 
   if (chargement) {
     return (
-      <main className="partie">
+      <main className={`partie ${version === "vengeance" ? "theme-vengeance" : ""}`}>
         <p>Chargement de la partie...</p>
       </main>
     );
@@ -475,7 +513,7 @@ function Partie() {
 
   if (erreur && joueurs.length === 0) {
     return (
-      <main className="partie">
+      <main className={`partie ${version === "vengeance" ? "theme-vengeance" : ""}`}>
         <p className="message-erreur">{erreur}</p>
         <Link to="/">Retour à l'accueil</Link>
       </main>
@@ -495,9 +533,9 @@ function Partie() {
     : false;
 
   return (
-    <main className="partie">
+    <main className={`partie ${version === "vengeance" ? "theme-vengeance" : ""}`}>
       <header className="entete-partie">
-        <h1>Ma partie de Flip 7</h1>
+        <h1>Ma partie de Flip 7 {version === "vengeance" && "Vengeance"}</h1>
         <div className="info-partie">
           <span>Code : {code}</span>
           <span>Manche {manche}</span>
@@ -518,6 +556,7 @@ function Partie() {
           <strong>
             Score final : {classement[0]?.total} points
           </strong>
+          <button type="button" className="mt-4 inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-lg font-bold text-white shadow-sm transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" onClick={() => navigate("/creer-partie", {state:{joueurs:joueurs.map(j=>j.joueurId), version}})}>↻ Rejouer avec les mêmes joueurs</button>
         </section>
       )}
 
@@ -560,6 +599,7 @@ function Partie() {
         </p>
       )}
 
+
       <section className="mt-5 space-y-2">
         <div className="mb-3 flex items-center justify-between">
           <h2>{partieTerminee ? "Classement final" : "Classement"}</h2>
@@ -574,6 +614,9 @@ function Partie() {
 
           </div>;
         })}
+        <div className="pt-2">
+      {!partieTerminee && manche === manches.length && <section className="my-4 rounded-xl border border-primary/15 bg-white p-3 shadow-sm"><button type="button" onClick={ouvrirAjout} aria-expanded={ajout} className="inline-flex items-center justify-center rounded-lg border border-primary/30 bg-primary-light px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white disabled:opacity-50" disabled={enregistrement}>{ajout ? 'Fermer l’ajout' : '+ Ajouter un joueur'}</button>{ajout && <div className="mt-4 space-y-3"><p className="text-base text-gray-600">Le joueur commence à 0 et doit confirmer ses cartes pour cette manche.</p><label className="block text-sm font-semibold text-text-main" htmlFor="joueur-existant">Joueur existant</label><select id="joueur-existant" value="" onChange={e => e.target.value && ajouterJoueur(e.target.value)} className="w-full rounded-xl border border-gray-300 bg-white p-3 text-base text-text-main focus:border-primary"><option value="">Choisir un joueur</option>{disponibles.filter(d => !joueurs.some(j => j.joueurId === d.id)).map(d => <option key={d.id} value={d.id}>{d.nom}</option>)}</select><label htmlFor="nouveau-joueur" className="block text-sm font-semibold text-text-main">Nouveau joueur</label><input id="nouveau-joueur" className="w-full rounded-xl border border-gray-300 bg-white p-3 text-base text-text-main focus:border-primary" placeholder="Nom du joueur" value={nouveauNom} onChange={e=>setNouveauNom(e.target.value)}/><div className="flex gap-2"><button type="button" disabled={!nouveauNom.trim()} className="flex-1 rounded-xl bg-primary p-3 font-bold text-white disabled:opacity-40" onClick={()=>ajouterJoueur()}>Créer et ajouter</button><button type="button" className="rounded-xl border border-primary px-4 py-3 font-semibold text-primary" onClick={()=>setAjout(false)}>Annuler</button></div></div>}</section>}
+        </div>
       </section>
       {!partieTerminee && joueurSelectionne !== null && (
         <div className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/60 p-2 sm:items-center sm:p-4" onClick={retournerAuxJoueurs}>
@@ -583,7 +626,7 @@ function Partie() {
               <button type="button" autoFocus className="rounded-lg bg-gray-100 px-3 py-2 text-base font-semibold" onClick={retournerAuxJoueurs} disabled={enregistrement}>Fermer ✕</button>
             </div>
             {joueurConfirme && !modificationsEnAttente && <p className="mt-2 text-base text-green-700">Cartes confirmées. Tu peux encore les modifier.</p>}
-            <SelectionCartes cartes={cartesActuelles} onCartesChange={modifierCartes} />
+            <SelectionCartes version={version} cartes={cartesActuelles} onCartesChange={modifierCartes} />
             <button type="button" className="mt-3 w-full rounded-xl bg-primary p-3 text-lg font-semibold text-white disabled:opacity-50" onClick={confirmerCartes} disabled={enregistrement || (!modificationsEnAttente && joueurConfirme)}>
               {enregistrement ? "Enregistrement..." : joueurConfirme ? "Confirmer les modifications" : "Confirmer les cartes"}
             </button>

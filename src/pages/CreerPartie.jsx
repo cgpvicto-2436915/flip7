@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router";
+import { useNavigate, Link, useLocation } from "react-router";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 import BoutonDeconnexion from "../components/BoutonDeconnexion";
@@ -8,10 +8,12 @@ import BoutonDeconnexion from "../components/BoutonDeconnexion";
 function CreerPartie() {
   const { utilisateur } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [joueursDisponibles, setJoueursDisponibles] = useState([]);
   const [joueursSelectionnes, setJoueursSelectionnes] = useState([]);
 
+  const [version, setVersion] = useState(location.state?.version || "classique");
   const [nomJoueur, setNomJoueur] = useState("");
   const [erreur, setErreur] = useState("");
   const [chargement, setChargement] = useState(true);
@@ -44,6 +46,7 @@ function CreerPartie() {
         console.error(error);
       } else {
         setJoueursDisponibles(data || []);
+        if (location.state?.joueurs) setJoueursSelectionnes((data || []).filter(j => location.state.joueurs.includes(j.id)));
       }
 
       setChargement(false);
@@ -154,6 +157,7 @@ function CreerPartie() {
           maitre_id: utilisateur.id,
           code,
           statut: "en_cours",
+          version,
         })
         .select("id, code")
         .single();
@@ -250,7 +254,8 @@ function CreerPartie() {
           ← Retour à l'accueil
         </Link>
 
-        <h1>Créer une partie</h1>
+        <h1>{location.state?.joueurs ? "Rejouer avec les mêmes joueurs" : "Créer une partie"}</h1>
+        <section className="my-5 rounded-2xl border border-primary/20 bg-white p-4"><h2 className="mb-3 text-lg font-bold text-text-main">Version du jeu</h2><div className="grid grid-cols-2 gap-3">{[{id:'classique',label:'Flip 7 classique'},{id:'vengeance',label:'Flip 7 Vengeance'}].map(v=><button key={v.id} type="button" aria-pressed={version===v.id} onClick={()=>setVersion(v.id)} className={`rounded-xl border-2 px-3 py-4 text-base font-bold transition-colors ${version===v.id?'border-primary bg-primary-light text-primary':'border-gray-200 bg-white text-gray-600 hover:border-primary'}`}>{v.label}</button>)}</div></section>
 
         <p>
           Sélectionne les joueurs qui participeront à cette partie.
